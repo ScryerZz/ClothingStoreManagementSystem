@@ -1,0 +1,53 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="СlothingStoreManagementSystem.Views.BrandEditWindow"
+    mc:Ignorable="d"
+    Width="450"
+    Height="260"
+    WindowStartupLocation="CenterOwner"
+    Title="Бренд">
+
+  <Grid RowDefinitions="Auto,Auto" Margin="12">
+    <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*">
+      <TextBlock Text="Название:" VerticalAlignment="Center" />
+      <TextBox x:Name="NameTextBox"
+               Grid.Column="1"
+               Margin="8,0,0,8"/>
+
+      <TextBlock Grid.Row="1"
+                 Text="Страна:"
+                 VerticalAlignment="Center" />
+      <TextBox x:Name="CountryTextBox"
+               Grid.Row="1"
+               Grid.Column="1"
+               Margin="8,0,0,8"/>
+
+      <TextBlock Grid.Row="2"
+                 Text="Описание:"
+                 VerticalAlignment="Top"
+                 Margin="0,4,0,0" />
+      <TextBox x:Name="DescriptionTextBox"
+               Grid.Row="2"
+               Grid.Column="1"
+               Margin="8,4,0,0"
+               AcceptsReturn="True"
+               Height="80" />
+    </Grid>
+
+    <StackPanel Grid.Row="1"
+                Orientation="Horizontal"
+                HorizontalAlignment="Right"
+                Margin="0,12,0,0">
+      <Button Content="Сохранить"
+              Width="100"
+              Margin="0,0,8,0"
+              Click="SaveButton_OnClick" />
+      <Button Content="Отмена"
+              Width="100"
+              Click="CancelButton_OnClick" />
+    </StackPanel>
+  </Grid>
+</Window>

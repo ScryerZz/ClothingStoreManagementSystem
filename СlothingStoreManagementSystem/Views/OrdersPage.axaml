@@ -1,0 +1,45 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="СlothingStoreManagementSystem.Views.OrdersPage"
+    mc:Ignorable="d">
+
+  <Grid RowDefinitions="Auto,*,2*">
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+      <!-- Добавление / изменение заказов для краткости опустим, но при желании можно дописать -->
+      <Button Content="Удалить заказ" Margin="0,0,8,0" Click="DeleteButton_OnClick"/>
+      <Button Content="Обновить" Click="RefreshButton_OnClick"/>
+    </StackPanel>
+
+    <DataGrid Grid.Row="1"
+              x:Name="OrdersGrid"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              SelectionMode="Single"
+              SelectionChanged="OrdersGrid_OnSelectionChanged">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+        <DataGridTextColumn Header="Дата" Binding="{Binding OrderDate}" Width="*"/>
+        <DataGridTextColumn Header="Клиент" Binding="{Binding Customer.FullName}" Width="2*"/>
+        <DataGridTextColumn Header="Сотрудник" Binding="{Binding Employee.FullName}" Width="2*"/>
+        <DataGridTextColumn Header="Сумма" Binding="{Binding TotalAmount}" Width="*"/>
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <Expander Grid.Row="2" Header="Позиции выбранного заказа" Margin="0,8,0,0">
+      <DataGrid x:Name="OrderItemsGrid"
+                AutoGenerateColumns="False"
+                IsReadOnly="True"
+                SelectionMode="Single">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="Товар" Binding="{Binding Product.Name}" Width="3*"/>
+          <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="*"/>
+          <DataGridTextColumn Header="Цена" Binding="{Binding UnitPrice}" Width="*"/>
+          <DataGridTextColumn Header="Скидка %" Binding="{Binding DiscountPercent}" Width="*"/>
+        </DataGrid.Columns>
+      </DataGrid>
+    </Expander>
+  </Grid>
+</UserControl>

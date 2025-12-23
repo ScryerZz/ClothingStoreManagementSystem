@@ -1,0 +1,32 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="СlothingStoreManagementSystem.Views.CustomersPage"
+    mc:Ignorable="d">
+
+  <Grid RowDefinitions="Auto,*">
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+      <Button Content="Добавить" Margin="0,0,8,0" Click="AddButton_OnClick"/>
+      <Button Content="Изменить" Margin="0,0,8,0" Click="EditButton_OnClick"/>
+      <Button Content="Удалить" Margin="0,0,8,0" Click="DeleteButton_OnClick"/>
+      <Button Content="Обновить" Click="RefreshButton_OnClick"/>
+    </StackPanel>
+
+    <DataGrid Grid.Row="1"
+              x:Name="CustomersGrid"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              SelectionMode="Single">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+        <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="2*"/>
+        <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="*"/>
+        <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*"/>
+        <DataGridTextColumn Header="Дата регистрации" Binding="{Binding RegistrationDate}" Width="*"/>
+        <DataGridTextColumn Header="Уровень" Binding="{Binding LoyaltyLevel}" Width="*"/>
+      </DataGrid.Columns>
+    </DataGrid>
+  </Grid>
+</UserControl>

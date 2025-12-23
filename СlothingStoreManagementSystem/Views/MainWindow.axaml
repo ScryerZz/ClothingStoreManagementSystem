@@ -1,0 +1,48 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="СlothingStoreManagementSystem.MainWindow"
+    mc:Ignorable="d"
+    Width="1100"
+    Height="700"
+    Title="Система управления магазином одежды">
+
+  <Window.Styles>
+    <!-- Стиль для DataGrid -->
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <!-- Стиль для Markdown MessageBox -->
+    <StyleInclude Source="avares://MsBox.Avalonia.Markdown/Controls/MarkdownView.axaml" />
+  </Window.Styles>
+
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="220" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <!-- Левая панель навигации -->
+    <Border Grid.Column="0" Background="#e6e6e6" Padding="8">
+      <StackPanel>
+        <TextBlock Text="Магазин одежды"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Foreground="Black"
+                   Margin="0,8,0,16"/>
+        <Button Content="Категории" FontWeight="Medium" Background="White" Width="200" HorizontalAlignment="Center" Margin="0,0,0,8" Click="CategoriesButton_OnClick"/>
+        <Button Content="Бренды" FontWeight="Medium" Background="White" Width="200" HorizontalAlignment="Center" Margin="0,0,0,8" Click="BrandsButton_OnClick"/>
+        <Button Content="Товары" FontWeight="Medium" Background="White" Width="200" HorizontalAlignment="Center" Margin="0,0,0,8" Click="ProductsButton_OnClick"/>
+        <Button Content="Клиенты" FontWeight="Medium" Background="White" Width="200" HorizontalAlignment="Center" Margin="0,0,0,8" Click="CustomersButton_OnClick"/>
+        <Button Content="Сотрудники" FontWeight="Medium" Background="White" Width="200" HorizontalAlignment="Center" Margin="0,0,0,8" Click="EmployeesButton_OnClick"/>
+        <Button Content="Заказы" FontWeight="Medium" Background="White" Width="200" HorizontalAlignment="Center" Margin="0,0,0,8" Click="OrdersButton_OnClick"/>
+      </StackPanel>
+    </Border>
+
+    <!-- Основное содержимое -->
+    <Border Grid.Column="1" Padding="8">
+      <ContentControl x:Name="MainContent" />
+    </Border>
+  </Grid>
+</Window>

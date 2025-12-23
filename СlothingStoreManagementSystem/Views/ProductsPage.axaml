@@ -1,0 +1,34 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="СlothingStoreManagementSystem.Views.ProductsPage"
+    mc:Ignorable="d">
+
+  <Grid RowDefinitions="Auto,*">
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+      <Button Content="Добавить" Margin="0,0,8,0" Click="AddButton_OnClick"/>
+      <Button Content="Изменить" Margin="0,0,8,0" Click="EditButton_OnClick"/>
+      <Button Content="Удалить" Margin="0,0,8,0" Click="DeleteButton_OnClick"/>
+      <Button Content="Обновить" Click="RefreshButton_OnClick"/>
+    </StackPanel>
+
+    <DataGrid Grid.Row="1"
+              x:Name="ProductsGrid"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              SelectionMode="Single">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+        <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="2*"/>
+        <DataGridTextColumn Header="Категория" Binding="{Binding Category.Name}" Width="*"/>
+        <DataGridTextColumn Header="Бренд" Binding="{Binding Brand.Name}" Width="*"/>
+        <DataGridTextColumn Header="Размер" Binding="{Binding Size}" Width="*"/>
+        <DataGridTextColumn Header="Цвет" Binding="{Binding Color}" Width="*"/>
+        <DataGridTextColumn Header="Цена" Binding="{Binding Price}" Width="*"/>
+        <DataGridTextColumn Header="Остаток" Binding="{Binding StockQuantity}" Width="*"/>
+      </DataGrid.Columns>
+    </DataGrid>
+  </Grid>
+</UserControl>
